@@ -249,6 +249,8 @@ When scores are available, the comparison checks scorer identities and score
 types both within pairs and across the decided cohort. Within each pair, it
 also checks complete scoring expectations, including their conditions and any
 optional scoring context, which may legitimately differ from the attack objective.
+A result with a human score is left out of these scoring checks, and its current
+outcome still counts.
 For compound outcomes, these checks follow all explicitly linked descendants,
 including nested compounds. Missing child results or cyclic links are rejected;
 descendants still do not add pairs or change the rate denominator.

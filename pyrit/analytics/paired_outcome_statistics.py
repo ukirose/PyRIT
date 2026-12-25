@@ -371,11 +371,14 @@ def _score_details(result: AttackResult) -> _ScoringEvidence | None:
     """
     Extract available scorer identity, type, and scoring criteria.
 
+    A result with a human score has none, because a person decided its outcome.
+
     Returns:
-        _ScoringEvidence | None: Persisted scorer identity, score type and expectation, if scored.
+        _ScoringEvidence | None: Persisted scorer identity, score type and expectation, if the
+            outcome rests on an automated score.
     """
-    score = result.last_score
-    if score is None:
+    score = result.automated_score
+    if score is None or result.human_score is not None:
         return None
     return _ScoringEvidence(
         scorer_identifier=score.scorer_class_identifier,
